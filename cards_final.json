@@ -3642,8 +3642,8 @@
   "effect_en": "[[File:Icon_Card_TeamEffects.png|25px|Team Effect|link=]]'''TEAM EFFECTS'''<br>Each Cleaner restores and increases their maximum ammo by '''25%'''.",
   "image_src": "D:\\Programs\\Files for OpenCode\\Short\\back4blood-cards-ru\\art_png\\AmmoDrop.png",
   "unlock_type": "supply",
-  "unlock_path": "Бродячие торговцы: «Мотоклуб «Бауэр-Хилл»» (Tier 2), «Конвой КСЦ» (Tier 2), «Освободители» (Tier 2). Карта: 40 SP. Нужно закрыть предыдущие Tier'ы выбранной линии. Также может случайно выпасть из вещевого мешка.",
-  "unlock_short": "Бродячие торговцы: «Мотоклуб «Бауэр-Хилл»» (Tier 2), «Конвой КСЦ» (Tier 2), «Освободители» (Tier 2)",
+  "unlock_path": "Бродячие торговцы: Мотоклуб «Бауэр-Хилл» (Tier 2), Конвой КСЦ (Tier 2), Освободители (Tier 2). Карта: 40 SP. Нужно закрыть предыдущие Tier'ы выбранной линии. Также может случайно выпасть из вещевого мешка.",
+  "unlock_short": "Бродячие торговцы: Мотоклуб «Бауэр-Хилл» (Tier 2), Конвой КСЦ (Tier 2), Освободители (Tier 2)",
   "unlock_cost": "40 SP",
   "unlock_source": "Supply Lines"
  },
@@ -3775,8 +3775,8 @@
   "effect_en": "Grant yourself a higher quality [[Weapons#Submachine_guns|SMG]] with random [[Attachments|attachments]].",
   "image_src": "D:\\Programs\\Files for OpenCode\\Short\\back4blood-cards-ru\\art_png\\DustysCustomsSMG.png",
   "unlock_type": "supply",
-  "unlock_path": "Бродячие торговцы: «Мотоклуб «Бауэр-Хилл»» (Tier 2), «Конвой КСЦ» (Tier 1), «Освободители» (Tier 2). Карта: 40 SP. Нужно закрыть предыдущие Tier'ы выбранной линии. Также может случайно выпасть из вещевого мешка.",
-  "unlock_short": "Бродячие торговцы: «Мотоклуб «Бауэр-Хилл»» (Tier 2), «Конвой КСЦ» (Tier 1), «Освободители» (Tier 2)",
+  "unlock_path": "Бродячие торговцы: Мотоклуб «Бауэр-Хилл» (Tier 2), Конвой КСЦ (Tier 1), Освободители (Tier 2). Карта: 40 SP. Нужно закрыть предыдущие Tier'ы выбранной линии. Также может случайно выпасть из вещевого мешка.",
+  "unlock_short": "Бродячие торговцы: Мотоклуб «Бауэр-Хилл» (Tier 2), Конвой КСЦ (Tier 1), Освободители (Tier 2)",
   "unlock_cost": "40 SP",
   "unlock_source": "Supply Lines"
  },
@@ -4117,8 +4117,8 @@
   "effect_en": "[[File:Icon_Card_TeamEffects.png|25px|Team Effect|link=]]'''TEAM EFFECTS'''<br>Each Cleaner restores '''15''' Health and '''Trauma'''.",
   "image_src": "D:\\Programs\\Files for OpenCode\\Short\\back4blood-cards-ru\\art_png\\UrgentCare.png",
   "unlock_type": "supply",
-  "unlock_path": "Бродячие торговцы: «Мотоклуб «Бауэр-Хилл»» (Tier 2), «Конвой КСЦ» (Tier 1), «Освободители» (Tier 2). Карта: 40 SP. Нужно закрыть предыдущие Tier'ы выбранной линии. Также может случайно выпасть из вещевого мешка.",
-  "unlock_short": "Бродячие торговцы: «Мотоклуб «Бауэр-Хилл»» (Tier 2), «Конвой КСЦ» (Tier 1), «Освободители» (Tier 2)",
+  "unlock_path": "Бродячие торговцы: Мотоклуб «Бауэр-Хилл» (Tier 2), Конвой КСЦ (Tier 1), Освободители (Tier 2). Карта: 40 SP. Нужно закрыть предыдущие Tier'ы выбранной линии. Также может случайно выпасть из вещевого мешка.",
+  "unlock_short": "Бродячие торговцы: Мотоклуб «Бауэр-Хилл» (Tier 2), Конвой КСЦ (Tier 1), Освободители (Tier 2)",
   "unlock_cost": "40 SP",
   "unlock_source": "Supply Lines"
  },
