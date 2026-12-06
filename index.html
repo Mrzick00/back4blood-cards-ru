@@ -516,32 +516,79 @@ footer { max-width:1500px; margin:0 auto; padding:0 24px 40px; color:#6f7b70; fo
   <br>SP — очки снабжения, ST — черепа-тотемы. Часть описаний была обновлена вручную под актуальные значения карт; см. README.md.
 </footer>
 <div id="lightbox"><button aria-label="Закрыть">×</button><div class="lb-wrap"><img alt=""><div class="lb-info"><b id="lbName"></b><p id="lbUnlock"></p></div></div></div>
+
 <script>
 const cards = [...document.querySelectorAll('.card')];
 const q = document.getElementById('q'), kind = document.getElementById('kind'), aff = document.getElementById('aff'), type = document.getElementById('type'), count = document.getElementById('count'), textOnly = document.getElementById('textOnly');
+const RU_SUFFIXES = ['ением','ения','ение','ений','ению','ении','ость','ости','остью','ами','ями','ах','ях','ов','ев','ий','ый','ая','яя','ое','ее','ые','ие','ой','ей','ым','им','ом','ем','ую','юю','ье','ья','ью','ьем','а','я','ы','и','о','е','у','ю','ь'];
+const SPECIAL = {
+  'лечит':'леч','лечение':'леч','лечения':'леч','лечению':'леч','лечением':'леч','лечении':'леч','лечить':'леч','исцеляет':'леч','исцеление':'леч',
+  'бой':'бо','бою':'бо','боя':'бо','боем':'бо','бое':'бо',
+  'убивает':'убив','убийство':'убийств','убийства':'убийств','убийств':'убийств',
+  'восстанавливает':'восстанавл','восстановление':'восстанавл','восстановления':'восстанавл',
+  'увеличивает':'увелич','увеличение':'увелич',
+  'уменьшает':'уменьш','уменьшение':'уменьш'
+};
+function stemRu(w) {
+  if (SPECIAL[w]) return SPECIAL[w];
+  for (const suf of RU_SUFFIXES) {
+    if (w.length - suf.length >= 3 && w.endsWith(suf)) return w.slice(0, -suf.length);
+  }
+  return w;
+}
 function escHtml(s) {
   return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-function snippet(desc, s) {
+function textMatches(text, query) {
+  const t = (text || '').toLowerCase();
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const textWords = t.match(/[a-zа-яё0-9]+/g) || [];
+  return words.every(qw => {
+    if (!/^[а-яё]+$/.test(qw)) return t.includes(qw);
+    const st = stemRu(qw);
+    return t.includes(qw) || textWords.some(w => w.startsWith(st));
+  });
+}
+function findMatch(desc, query) {
   const lower = desc.toLowerCase();
-  const i = lower.indexOf(s);
-  if (i < 0) return '';
-  const start = Math.max(0, i - 45), end = Math.min(desc.length, i + s.length + 65);
-  return (start > 0 ? '…' : '') + escHtml(desc.slice(start, i)) + '<mark>' + escHtml(desc.slice(i, i + s.length)) + '</mark>' + escHtml(desc.slice(i + s.length, end)) + (end < desc.length ? '…' : '');
+  const full = lower.indexOf(query.toLowerCase());
+  if (full >= 0) return {i: full, len: query.length};
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const re = /[a-zа-яё0-9]+/gi;
+  let m;
+  while ((m = re.exec(desc))) {
+    const w = m[0].toLowerCase();
+    for (const qw of words) {
+      if (!/^[а-яё]+$/.test(qw)) {
+        if (w.includes(qw)) return {i: m.index, len: m[0].length};
+        continue;
+      }
+      const st = stemRu(qw);
+      if (w.startsWith(st)) return {i: m.index, len: m[0].length};
+    }
+  }
+  return null;
+}
+function snippet(desc, query) {
+  const m = findMatch(desc, query);
+  if (!m) return '';
+  const start = Math.max(0, m.i - 45), end = Math.min(desc.length, m.i + m.len + 65);
+  return (start > 0 ? '…' : '') + escHtml(desc.slice(start, m.i)) + '<mark>' + escHtml(desc.slice(m.i, m.i + m.len)) + '</mark>' + escHtml(desc.slice(m.i + m.len, end)) + (end < desc.length ? '…' : '');
 }
 function apply() {
   const s = q.value.trim().toLowerCase();
   document.body.classList.toggle('searching', !!s);
   let n = 0;
   for (const c of cards) {
-    const desc = (c.dataset.desc || '').toLowerCase();
-    const textMatch = !s || desc.includes(s);
-    const generalMatch = !s || c.dataset.search.includes(s);
+    const desc = c.dataset.desc || '';
+    const textMatch = !s || textMatches(desc, s);
+    const generalMatch = !s || textMatches(c.dataset.search, s);
     const ok = (textOnly.checked ? textMatch : generalMatch) && (!kind.value || c.dataset.kind === kind.value) && (!aff.value || c.dataset.aff === aff.value) && (!type.value || c.dataset.type === type.value);
     c.classList.toggle('hidden', !ok);
     if (ok) n++;
     const m = c.querySelector('.match');
-    if (s && textMatch) m.innerHTML = snippet(c.dataset.desc || '', s);
+    if (s && textMatch) m.innerHTML = snippet(desc, s);
     else if (s && !textMatch && generalMatch) m.textContent = 'Совпадение в названии или пути открытия';
     else m.textContent = '';
   }
@@ -568,5 +615,6 @@ document.querySelectorAll('.lightbox-link').forEach(a => a.addEventListener('cli
 lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') lb.classList.remove('open'); });
 window.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 </script>
+
 </body>
 </html>
